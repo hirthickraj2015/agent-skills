@@ -225,3 +225,30 @@ Verified coding standards, CI gates, legal gates, and maintainer quirks for repo
   - `pytest <targeted-test-file> -v`
 - **CI / Bot & Review Quirks:**
   - Maintainers strongly prefer minimal, dependency-free reproductions demonstrating a concrete failure in code execution, sandboxing, tool serialization, or memory steps before approving a PR slot.
+
+---
+
+## `UKGovernmentBEIS/inspect_ai`
+*Verified from `CONTRIBUTING.md`, GitHub external-fork audit (81% external forks, ~3.9d median), and live issue triage.*
+
+- **External Merge Health:** Very high true external-fork merge rate (81% of recently merged PRs from external forks, ~3.9d median turnaround).
+- **Legal Gate:** Standard MIT contribution terms (no external CLA portal).
+- **Commit & PR Title Rules:** Clear descriptive summary linking `Fixes #<id>` in the PR body.
+- **Code & Typing Rules:**
+  - Ruff lint/format and mypy/pyright static typing per `pyproject.toml`.
+  - Offline, deterministic pytest unit tests (mock HTTP or closed local ports rather than live provider keys).
+- **CI / Bot & Review Quirks:**
+  - Prefer issues labeled `accepted` and `bug` (or file a crisp proactive bug report with an offline repro and wait for maintainer acceptance/triage). Always read the full issue body and all comments for existing claims or open PRs.
+
+---
+
+## `confident-ai/deepeval`
+*Verified from GitHub external-fork audit (92% external forks, ~7.5d median) and repository structure.*
+
+- **External Merge Health:** Heavily external-contributor-driven (92% of recently merged PRs from external forks, ~7.5d median turnaround); **Direct-PR** workflow for focused bug fixes.
+- **Legal Gate:** Standard Apache-2.0 contribution terms.
+- **Commit & PR Title Rules:** Clear imperative summary referencing the linked issue (`Fixes #<id>`) when applicable.
+- **Code & Typing Rules:**
+  - Pure Python LLM evaluation framework; keep tests deterministic and offline using mocked LLM calls or unit fixtures rather than live OpenAI/Anthropic keys.
+- **CI / Bot & Review Quirks:**
+  - Read `CONTRIBUTING.md` and `.github/workflows/` before submitting to match exact Poetry/pytest/formatter commands in CI.

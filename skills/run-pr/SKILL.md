@@ -52,8 +52,8 @@ Inspect every row in `target-repos.md` (`Pending Proactive Issues Tracker`) via 
    - Otherwise, select the next repository from the 8-repo AI Engineering roster in `target-repos.md` to keep a balanced cadence across AI pillars (~1 merge/day target), respecting per-repo open-PR caps (such as `deepset-ai/haystack`'s 1-open-PR limit until first merge).
 2. **Acquire a strictly unclaimed, zero-duplicate target:**
    - **Track A (Proactive Bug Discovery):** Audit high-value core modules in the selected repo, reproduce a real correctness bug offline, and prove zero duplicates via `gh issue list -R <repo> --state all --search "<keywords>"` and `gh pr list -R <repo> --state all --search "<keywords>"`.
-     - On **Issue-First** repos (`langchain-ai/langgraph`, `agno-agi/agno`, `huggingface/smolagents`), file a senior-level bug report using the template in `pr-checklist-and-templates.md`, log it in `target-repos.md`, and optionally pair it with a Direct-PR repo in the same run.
-     - On **Direct-PR** repos (`BerriAI/litellm`, `docling-project/docling`, `pipecat-ai/pipecat`, `livekit/agents`, `deepset-ai/haystack`), proceed directly to Step 4.
+     - On **Issue-First** repos (`UKGovernmentBEIS/inspect_ai`, `huggingface/smolagents`), file a senior-level bug report using the template in `pr-checklist-and-templates.md`, log it in `target-repos.md`, and optionally pair it with a Direct-PR repo in the same run.
+     - On **Direct-PR** repos (`BerriAI/litellm`, `docling-project/docling`, `pipecat-ai/pipecat`, `livekit/agents`, `deepset-ai/haystack`, `confident-ai/deepeval`), proceed directly to Step 4.
    - **Track B (Unclaimed Community Issues):** Confirm 0 linked PRs, 0 open PRs (`gh pr list --state open --search "<num>"`), 0 claim comments, AND read the full issue body to verify the reporter did not already volunteer a fix ("already implemented", "happy to open a PR", etc.).
 
 ---
