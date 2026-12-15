@@ -10,10 +10,10 @@ Curated 8-repository roster for the Daily AI Engineering OSS Loop, balanced acro
 |---|---|---|---|---|---|
 | 1 | `BerriAI/litellm` | LLM Gateway & Routing | Direct-PR (CLA) | ~1-3d | Merged PR #58123 |
 | 2 | `docling-project/docling` | Document AI & RAG Prep | Direct-PR (DCO `-s`) | 1-7d | Open PR #5909 (28/28 CI green) |
-| 3 | `pipecat-ai/pipecat` | Voice & Multimodal AI Agents | Direct-PR (changelog fragment) | ~0.9d | Open PR #7453 |
+| 3 | `pipecat-ai/pipecat` | Voice & Multimodal AI Agents | Direct-PR (changelog fragment) | ~0.9d | Open PR #7453 (2/2 checks green) |
 | 4 | `livekit/agents` | Realtime AI Agents | Direct-PR (CLA) | ~3.5d | Queued |
 | 5 | `deepset-ai/haystack` | RAG & AI Pipelines | Direct-PR (CLA + release note; max 1 open PR until first merge) | ~0.1-2d | Queued |
-| 6 | `langchain-ai/langgraph` | Agent State-Graph Orchestration | Issue-First (proactive discovery -> file issue -> PR on assignment) | ~0.2-3d | Queued |
+| 6 | `langchain-ai/langgraph` | Agent State-Graph Orchestration | Issue-First (proactive discovery -> file issue -> PR on assignment) | ~0.2-3d | Issue #10193 filed (awaiting assignment) |
 | 7 | `agno-agi/agno` | Multi-Agent Framework | Issue-First (proactive discovery -> file issue -> PR once labeled `ready`) | ~0.5-3d | Queued |
 | 8 | `huggingface/smolagents` | Hugging Face Code Agents | Issue-First (proactive discovery -> file issue -> PR on assignment) | ~1-4d | Queued |
 
@@ -35,7 +35,7 @@ Check this table first in Phase 1 Step 0 (`gh issue view <num> --repo <owner>/<r
 
 | Repo | Issue # | Filed Date | Gate Needed (`assigned` / `ready`) | Status | Notes |
 |---|---|---|---|---|---|
-| *(none yet)* | - | - | - | - | Log every proactive issue filed on Issue-First repos here immediately. |
+| `langchain-ai/langgraph` | #10193 | 2026-12-15 | `assigned` | Open (awaiting triage) | `StreamMessagesHandler._find_and_emit_messages` drops new messages inside `Overwrite`; fix ready in `libs/langgraph/langgraph/pregel/_messages.py` via `_get_overwrite` |
 
 ---
 
@@ -47,4 +47,4 @@ Update this table after every branch preparation, PR submission, CI milestone, r
 |---|---|---|---|---|
 | `BerriAI/litellm` | PR #58123 | CLA signed | Merged | `fix(mcp): reject missing OAuth state cookie before decrypting handle` |
 | `docling-project/docling` | PR #5909 | DCO `-s` verified | Open (28/28 CI green) | `fix(ods): keep cell comments out of cell text and emit them in NOTES`; holding under Post-CI-Approval Freeze Rule |
-| `pipecat-ai/pipecat` | PR #7453 | `changelog/7453.fixed.md` added | Open | `flows: reject duplicate function names in FlowManager._set_node` (255 flows tests, ruff, pyright clean) |
+| `pipecat-ai/pipecat` | PR #7453 | `changelog/7453.fixed.md` added | Open (2/2 checks green) | `flows: reject duplicate function names in FlowManager._set_node` (CodeRabbit Minimal Merge Risk, Medium Severity) |

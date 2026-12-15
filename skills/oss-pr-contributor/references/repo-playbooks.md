@@ -105,7 +105,8 @@ Verified coding standards, CI gates, legal gates, and maintainer quirks for repo
   - `pytest -n 0 <targeted-test-file> -v`
   - `python scripts/check-changelog-fragments.py`
 - **CI / Bot & Review Quirks:**
-  - Because the changelog fragment filename requires the GitHub PR number (`changelog/<PR>.fixed.md`), open the PR (or inspect the next number and verify immediately), add `<PR>.fixed.md` in an immediate follow-up commit before maintainer review starts, and confirm `scripts/check-changelog-fragments.py` passes.
+  - Because the changelog fragment filename requires the GitHub PR number (`changelog/<PR>.fixed.md`), open the PR, add `<PR>.fixed.md` in an immediate follow-up commit before maintainer review starts, and confirm `scripts/check-changelog-fragments.py` passes.
+  - `coderabbitai` runs automatically on PRs and posts Merge Risk, Severity, and Security Architecture Review findings. Address substantive findings quickly; do not push cosmetic commits once CI is approved and green.
 
 ---
 
@@ -169,14 +170,16 @@ Verified coding standards, CI gates, legal gates, and maintainer quirks for repo
   - Per-package `Makefile` and `pyproject.toml` managed via `uv`
 - **Code & Typing Rules:**
   - Ruff lint, format, and import sorting (`ruff check --select I`, `ruff check`, `ruff format`).
-  - Static type checking with `ty check` (or package-configured type checker in `Makefile`).
+  - Static type checking with `ty check --project libs/langgraph libs/langgraph/langgraph`.
+  - Touch a single package per PR, do not modify `uv.lock` or `pyproject.toml`, and use single backticks rather than Sphinx double backticks in docstrings and comments.
   - Preserve sync and async execution parity (`invoke` / `ainvoke`, `stream` / `astream`) whenever touching graph execution or checkpointers.
 - **Required Local Verification Commands:**
-  - `uv run ruff format --check <changed-files>`
-  - `uv run ruff check <changed-files>`
-  - `uv run ruff check --select I <changed-files>`
-  - `uv run ty check`
-  - `uv run pytest <targeted-test-file> -v`
+  - `uv sync --directory libs/langgraph --frozen --group dev`
+  - `libs/langgraph/.venv/bin/ruff format libs/langgraph --diff`
+  - `libs/langgraph/.venv/bin/ruff check libs/langgraph`
+  - `libs/langgraph/.venv/bin/ruff check --select I libs/langgraph`
+  - `libs/langgraph/.venv/bin/ty check --project libs/langgraph libs/langgraph/langgraph`
+  - `NO_DOCKER=true TEST="<targeted-test-file> -k <test_name>" make test` (from `libs/langgraph`, or run `libs/langgraph/.venv/bin/pytest ...` directly)
 - **CI / Bot & Review Quirks:**
   - Reporters in `langgraph` frequently note inside the opening issue description that they already have a branch or plan to submit a PR; always read the full issue body before claiming.
 
