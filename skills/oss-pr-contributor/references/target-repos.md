@@ -10,7 +10,7 @@ Curated 8-repository roster for the Daily AI Engineering OSS Loop, balanced acro
 |---|---|---|---|---|---|
 | 1 | `BerriAI/litellm` | LLM Gateway & Routing | Direct-PR (CLA) | ~1-3d | Merged PR #58123 |
 | 2 | `docling-project/docling` | Document AI & RAG Prep | Direct-PR (DCO `-s`) | 1-7d | Open PR #5909 (28/28 CI green) |
-| 3 | `pipecat-ai/pipecat` | Voice & Multimodal AI Agents | Direct-PR (changelog fragment) | ~0.9d | Branch `fix/flows-duplicate-function-names` ready |
+| 3 | `pipecat-ai/pipecat` | Voice & Multimodal AI Agents | Direct-PR (changelog fragment) | ~0.9d | Open PR #7453 |
 | 4 | `livekit/agents` | Realtime AI Agents | Direct-PR (CLA) | ~3.5d | Queued |
 | 5 | `deepset-ai/haystack` | RAG & AI Pipelines | Direct-PR (CLA + release note; max 1 open PR until first merge) | ~0.1-2d | Queued |
 | 6 | `langchain-ai/langgraph` | Agent State-Graph Orchestration | Issue-First (proactive discovery -> file issue -> PR on assignment) | ~0.2-3d | Queued |
@@ -47,4 +47,4 @@ Update this table after every branch preparation, PR submission, CI milestone, r
 |---|---|---|---|---|
 | `BerriAI/litellm` | PR #58123 | CLA signed | Merged | `fix(mcp): reject missing OAuth state cookie before decrypting handle` |
 | `docling-project/docling` | PR #5909 | DCO `-s` verified | Open (28/28 CI green) | `fix(ods): keep cell comments out of cell text and emit them in NOTES`; holding under Post-CI-Approval Freeze Rule |
-| `pipecat-ai/pipecat` | Branch `fix/flows-duplicate-function-names` | Changelog fragment | Ready to open | Verified locally; open PR and attach `<PR>.fixed.md` fragment |
+| `pipecat-ai/pipecat` | PR #7453 | `changelog/7453.fixed.md` added | Open | `flows: reject duplicate function names in FlowManager._set_node` (255 flows tests, ruff, pyright clean) |
