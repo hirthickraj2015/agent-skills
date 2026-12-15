@@ -7,6 +7,7 @@ Reusable AI agent skills, repository playbooks, and engineering workflows.
 | Skill | Entry Point | Purpose |
 | :--- | :--- | :--- |
 | `oss-pr-contributor` | [skills/oss-pr-contributor/SKILL.md](skills/oss-pr-contributor/SKILL.md) | End-to-end workflow for vetting unclaimed OSS issues, enforcing repository lint/type/PR standards, running fresh-context diff reviews, and tracking post-merge lessons. |
+| `run-pr` | [skills/run-pr/SKILL.md](skills/run-pr/SKILL.md) | On-demand `/run-pr` shortcut that reviews previous PR outcomes, upgrades repo playbooks and lessons recursively, and executes the next high-signal OSS PR or proactive issue across the 8-repo AI roster. |
 | `deep-learn` | [skills/deep-learn/SKILL.md](skills/deep-learn/SKILL.md) | Teaches programming and technical concepts one mechanic at a time through a 5-stage mastery loop (predict-before-run, bug-hunting, Feynman explanations, interleaving, spaced recall). |
 | `tiered-agents` | [skills/tiered-agents/SKILL.md](skills/tiered-agents/SKILL.md) | Default workflow for non-trivial requests: a strong-model instructor plans, small-model executors do the work, and a strong-model auditor verifies. |
 | `spawn-agents` | [skills/spawn-agents/SKILL.md](skills/spawn-agents/SKILL.md) | Spawns sub-agents from any provider (Claude, Antigravity, Codex, Copilot) inside Herdr so they nest under the parent agent in the sidebar. |
