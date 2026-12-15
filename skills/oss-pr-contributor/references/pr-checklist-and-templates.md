@@ -39,6 +39,42 @@ Hi! I traced this to `<module/function>` where `<1-sentence root cause>`. I am w
 
 ---
 
+## 2b. Proactive Bug Report / Issue Filing Template
+
+*(Use on Issue-First repositories such as `langchain-ai/langgraph`, `agno-agi/agno`, and `huggingface/smolagents` after reproducing the bug offline and confirming zero existing issues or PRs cover it. Adapt headings if the repository enforces a `.github/ISSUE_TEMPLATE` form. Plain prose, Oxford commas, zero emojis, zero em-dashes, and zero AI watermarks.)*
+
+````markdown
+## Description
+
+<1-2 plain sentences describing the exact defect and when callers hit it in real usage.>
+
+## Minimal Offline Reproduction
+
+Tested on `<package version / commit SHA>` with Python `<version>` (no external API keys or network calls required):
+
+```python
+<10-25 line self-contained standard-library / core-package script reproducing the failure>
+```
+
+## Observed Behavior
+
+```text
+<exact traceback, corrupted state, or wrong return value>
+```
+
+## Expected Behavior
+
+<1-2 sentences stating the exact contract-compliant return value, state transition, or exception.>
+
+## Root Cause
+
+In `<path/to/file.py>` (`<function_or_method>`), <1-2 sentences pointing to the exact condition, mutation, or missing check causing the bug>.
+
+I have a minimal fix and unit regression tests ready locally, and I would be happy to open a PR once this issue is triaged and assigned (or labeled `ready`).
+````
+
+---
+
 ## 3. Clean Fallback PR Description Template
 *(Use only if the target repo does not provide `.github/PULL_REQUEST_TEMPLATE*`. Remember: plain prose, Oxford commas, zero emojis, zero em-dashes, zero arrows, zero AI attribution.)*
 

@@ -79,3 +79,146 @@ Verified coding standards, CI gates, legal gates, and maintainer quirks for repo
   - `AI PR Triage` applies `ai:ci-safe` and leaves an advisory first review (caught `O(n)` lookup -> fixed to `O(1)` in `ef3df69`). Fix algorithmic/correctness notes quickly, and resolve threads clearly.
   - **Double-Review Trigger:** Modifying reference ground-truth test files (`DOCLING_GEN_TEST_DATA=1 uv run pytest`) requires a **double maintainer review**. Avoid touching ground-truth fixtures when scoped unit tests suffice.
   - **Codecov Quirk:** `codecov[bot]` posts a comment showing a red cross whenever patch coverage is under 100% (e.g., `87.32%`), even though Docling's required `codecov/patch` status check (`target 80.00%`) actually **passed**. Once `Run CI` is approved and green, **do not push extra commits** for cosmetic coverage points or commit trailers (pushing resets CI approval).
+
+---
+
+## `pipecat-ai/pipecat`
+*Verified from `CONTRIBUTING.md`, `AGENTS.md`, CI workflows, and branch `fix/flows-duplicate-function-names`.*
+
+- **External Merge Health:** Fast review velocity (~0.9d typical turnaround); **Direct-PR** workflow with no issue-assignment gate for well-scoped bug fixes.
+- **Legal Gate:** No separate CLA bot gate blocking initial PR creation; standard repo license terms apply.
+- **Commit & PR Title Rules:** Clear, descriptive imperative summary; add a Towncrier-style changelog fragment `changelog/<PR>.fixed.md` (validated by `scripts/check-changelog-fragments.py`) once the PR number is assigned.
+- **Local Governance Files:**
+  - `CONTRIBUTING.md`
+  - `AGENTS.md`
+  - `.github/PULL_REQUEST_TEMPLATE.md`
+  - `scripts/check-changelog-fragments.py`
+- **Code & Typing Rules:**
+  - Google-style docstrings across modules, classes, and public methods.
+  - Explicit `encoding="utf-8"` on file opens (`PLW1514` enforced by Ruff).
+  - Use Pipecat's managed async task helper `self.create_task()` rather than raw `asyncio.create_task()` inside frame processors and services.
+  - Strict `pyright` static type checking on modified packages.
+- **Required Local Verification Commands:**
+  - `ruff format --check <changed-files>`
+  - `ruff check <changed-files>`
+  - `pyright <changed-files>`
+  - `pytest -n 0 <targeted-test-file> -v`
+  - `python scripts/check-changelog-fragments.py`
+- **CI / Bot & Review Quirks:**
+  - Because the changelog fragment filename requires the GitHub PR number (`changelog/<PR>.fixed.md`), open the PR (or inspect the next number and verify immediately), add `<PR>.fixed.md` in an immediate follow-up commit before maintainer review starts, and confirm `scripts/check-changelog-fragments.py` passes.
+
+---
+
+## `livekit/agents`
+*Verified from `CONTRIBUTING.md`, `Makefile`, and `.github/workflows`.*
+
+- **External Merge Health:** Active external-contributor pipeline (~3.5d typical turnaround); **Direct-PR** bug fixes are welcome without an assignment gate.
+- **Legal Gate:** **CLA** via CLA Assistant on pull request creation.
+- **Commit & PR Title Rules:** Concise imperative or Conventional Commit summary; **do not hand-edit changelogs** or package versions in bug-fix PRs (release automation manages them).
+- **Local Governance Files:**
+  - `CONTRIBUTING.md`
+  - `Makefile`
+  - `pyproject.toml` and workspace plugin `pyproject.toml` files
+- **Code & Typing Rules:**
+  - Ruff linting and formatting across workspace packages.
+  - `pdoc3`-compatible docstrings required on any new or updated public APIs, classes, and exported symbols.
+  - Maintain strict typing compatibility across `livekit-agents` core and plugin subpackages.
+- **Required Local Verification Commands:**
+  - `ruff check --fix <changed-files>` and `ruff format <changed-files>` (or `make fix`)
+  - `make check`
+  - `pytest <targeted-test-file> -v`
+- **CI / Bot & Review Quirks:**
+  - Keep core framework patches independent of live third-party API keys by testing with deterministic mock streams or offline unit harnesses.
+
+---
+
+## `deepset-ai/haystack`
+*Verified from `CONTRIBUTING.md`, `pyproject.toml` (Hatch), and `.github/workflows`.*
+
+- **External Merge Health:** Very fast maintainer triage (~0.1-2d turnaround); **Direct-PR** allowed on unclaimed bugs, subject to a strict **max 1 open PR** limit for first-time contributors until their first PR is approved and merged.
+- **Legal Gate:** **CLA** via `https://cla-assistant.io/deepset-ai/haystack`.
+- **Commit & PR Title Rules:** Conventional Commits PR title (`fix: ...`, `feat: ...`, `test: ...`); user-facing fixes require a Reno release note under `releasenotes/notes/` generated with `hatch run release-note`.
+- **Local Governance Files:**
+  - `CONTRIBUTING.md`
+  - `.github/PULL_REQUEST_TEMPLATE.md`
+  - `pyproject.toml` (Hatch environments for unit tests, typing, formatting, and release notes)
+- **Code & Typing Rules:**
+  - Strict static typing validated through `hatch run test:types`.
+  - Formatting and lint rules enforced via `hatch run fmt`.
+  - Unit tests must run completely offline without external network or model downloads.
+- **Required Local Verification Commands:**
+  - `hatch run fmt`
+  - `hatch run test:types`
+  - `hatch run test:unit <targeted-test-file>`
+  - `hatch run release-note` (when user-visible behavior changes)
+- **CI / Bot & Review Quirks:**
+  - Always skip issues labeled `handled internally`.
+  - Respect the 1-open-PR cap for new external contributors so maintainers do not close queued submissions.
+
+---
+
+## `langchain-ai/langgraph`
+*Verified from `CONTRIBUTING.md`, library `pyproject.toml` / `Makefile`, and CI workflows.*
+
+- **External Merge Health:** Fast turnaround (~0.2-3d) once triaged; operate as **Issue-First** (proactive bug discovery -> file crisp offline-repro issue -> open PR upon maintainer assignment or explicit go-ahead; on existing issues, verify zero reporter self-claims in the issue body).
+- **Legal Gate:** Standard repository license / DCO or CLA check if prompted by GitHub bots on PR creation.
+- **Commit & PR Title Rules:** Conventional Commits (`fix(langgraph): ...` or `fix(prebuilt): ...`).
+- **Local Governance Files:**
+  - `CONTRIBUTING.md`
+  - `AGENTS.md` / `CLAUDE.md` (where present in workspace packages such as `libs/langgraph`, `libs/prebuilt`, `libs/checkpoint`)
+  - Per-package `Makefile` and `pyproject.toml` managed via `uv`
+- **Code & Typing Rules:**
+  - Ruff lint, format, and import sorting (`ruff check --select I`, `ruff check`, `ruff format`).
+  - Static type checking with `ty check` (or package-configured type checker in `Makefile`).
+  - Preserve sync and async execution parity (`invoke` / `ainvoke`, `stream` / `astream`) whenever touching graph execution or checkpointers.
+- **Required Local Verification Commands:**
+  - `uv run ruff format --check <changed-files>`
+  - `uv run ruff check <changed-files>`
+  - `uv run ruff check --select I <changed-files>`
+  - `uv run ty check`
+  - `uv run pytest <targeted-test-file> -v`
+- **CI / Bot & Review Quirks:**
+  - Reporters in `langgraph` frequently note inside the opening issue description that they already have a branch or plan to submit a PR; always read the full issue body before claiming.
+
+---
+
+## `agno-agi/agno`
+*Verified from `CONTRIBUTING.md`, `.github/PULL_REQUEST_TEMPLATE.md`, and `./scripts/`.*
+
+- **External Merge Health:** Fast turnaround (~0.5-3d) on approved issues; strictly **Issue-First** because automation **auto-closes external PRs unless the linked issue carries the `ready` label**.
+- **Legal Gate:** Repository contribution terms; PR automation enforces issue linkage and the `ready` label gate.
+- **Commit & PR Title Rules:** Bracketed category prefix on PR titles, such as `[fix] <concise summary>`.
+- **PR Template Path & Rules:**
+  - `.github/PULL_REQUEST_TEMPLATE.md`: **Keep all PR template sections intact** (do not delete headings; fill every section concisely with plain prose and exact test output).
+- **Local Governance Files:**
+  - `CONTRIBUTING.md`
+  - `.github/PULL_REQUEST_TEMPLATE.md`
+  - `./scripts/format.sh` and `./scripts/validate.sh`
+- **Required Local Verification Commands:**
+  - `./scripts/format.sh`
+  - `./scripts/validate.sh`
+  - `pytest <targeted-test-file> -v`
+- **CI / Bot & Review Quirks:**
+  - Never open a speculative PR without a linked issue labeled `ready`. File a minimal offline-repro bug report first, log it in `target-repos.md`, and open the PR immediately once maintainers apply `ready`.
+
+---
+
+## `huggingface/smolagents`
+*Verified from `CONTRIBUTING.md`, `pyproject.toml`, and `.github/workflows`.*
+
+- **External Merge Health:** Responsive maintainer reviews (~1-4d turnaround); **Issue-First / assignment gate** (file a concise standard-library offline reproduction issue first, request assignment, and open the PR once assigned or invited).
+- **Legal Gate:** Standard Apache-2.0 contribution terms (no separate external CLA portal).
+- **Commit & PR Title Rules:** Clear imperative summary referencing the linked issue (`Fixes #<id>` in the PR description).
+- **Local Governance Files:**
+  - `CONTRIBUTING.md`
+  - `pyproject.toml`
+  - `.github/workflows/`
+- **Code & Typing Rules:**
+  - Ruff formatting and lint checks (`ruff check`, `ruff format --check`).
+  - Keep core agent, executor, and tool-parsing tests deterministic and offline using standard-library fixtures and mock models rather than live Hub calls.
+- **Required Local Verification Commands:**
+  - `ruff format --check <changed-files>`
+  - `ruff check <changed-files>`
+  - `pytest <targeted-test-file> -v`
+- **CI / Bot & Review Quirks:**
+  - Maintainers strongly prefer minimal, dependency-free reproductions demonstrating a concrete failure in code execution, sandboxing, tool serialization, or memory steps before approving a PR slot.
