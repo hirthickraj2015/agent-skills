@@ -12,7 +12,7 @@ Curated 8-repository roster for the Daily AI Engineering OSS Loop, balanced acro
 | 2 | `docling-project/docling` | Document AI & RAG Prep | Direct-PR (DCO `-s`) | 77% external forks, ~7.0d | Open PR #5909 (28/28 CI green) |
 | 3 | `pipecat-ai/pipecat` | Voice & Multimodal AI Agents | Direct-PR (changelog fragment) | 30% external forks, ~4.5d | Open PR #7453 (`ad9f9ab`, CodeRabbit clean) |
 | 4 | `livekit/agents` | Realtime AI Agents | Direct-PR (CLA) | 37% external forks, ~8.5d | Queued |
-| 5 | `deepset-ai/haystack` | RAG & AI Pipelines | Direct-PR (CLA + release note; max 1 open PR until first merge) | 26% external forks, ~2.9d | Queued |
+| 5 | `deepset-ai/haystack` | RAG & AI Pipelines | Direct-PR (CLA + release note; max 1 open PR until first merge) | 26% external forks, ~2.9d | Open PR #14318 (fixes #14317) |
 | 6 | `UKGovernmentBEIS/inspect_ai` | AI Safety & Evaluation (UK AISI) | Issue-First (`accepted` issues / proactive bug reports) | 81% external forks, ~3.9d | Queued |
 | 7 | `confident-ai/deepeval` | LLM Evaluation Framework | Direct-PR | 92% external forks, ~7.5d | Queued |
 | 8 | `huggingface/smolagents` | Hugging Face Code Agents | Issue-First (proactive discovery -> file issue -> PR on assignment) | 40% external forks, ~1.0d | Queued |
@@ -50,3 +50,4 @@ Update this table after every branch preparation, PR submission, CI milestone, r
 | `BerriAI/litellm` | PR #58123 | CLA signed | Merged | `fix(mcp): reject missing OAuth state cookie before decrypting handle` |
 | `docling-project/docling` | PR #5909 | DCO `-s` verified | Open (28/28 CI green) | `fix(ods): keep cell comments out of cell text and emit them in NOTES`; holding under Post-CI-Approval Freeze Rule |
 | `pipecat-ai/pipecat` | PR #7453 | `changelog/7453.fixed.md` added | Open (`ad9f9ab`) | `flows: reject duplicate function names in FlowManager._set_node` (256 flows tests green; addressed CodeRabbit pre-actions ordering finding) |
+| `deepset-ai/haystack` | PR #14318 | CLA (`cla-assistant.io/deepset-ai/haystack`) + Reno note | Open | `fix: remove dangling carriage return in DocumentCleaner remove_empty_lines for CRLF text` (`fixes #14317`; 42 tests, ruff, mypy clean) |

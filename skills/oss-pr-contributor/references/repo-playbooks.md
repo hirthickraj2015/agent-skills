@@ -106,7 +106,7 @@ Verified coding standards, CI gates, legal gates, and maintainer quirks for repo
   - `python scripts/check-changelog-fragments.py`
 - **CI / Bot & Review Quirks:**
   - Because the changelog fragment filename requires the GitHub PR number (`changelog/<PR>.fixed.md`), open the PR, add `<PR>.fixed.md` in an immediate follow-up commit before maintainer review starts, and confirm `scripts/check-changelog-fragments.py` passes.
-  - `coderabbitai` runs automatically on PRs and posts Merge Risk, Severity, and Security Architecture Review findings. Address substantive findings quickly; do not push cosmetic commits once CI is approved and green.
+  - `coderabbitai` runs automatically on PRs and posts Merge Risk, Severity, and Security Architecture Review findings. Auto incremental reviews are disabled on Pipecat, so after pushing a follow-up fix comment `@coderabbitai review` if you want a fresh re-review (only before maintainer CI approval).
 
 ---
 
@@ -153,6 +153,8 @@ Verified coding standards, CI gates, legal gates, and maintainer quirks for repo
   - `hatch run test:unit <targeted-test-file>`
   - `hatch run release-note` (when user-visible behavior changes)
 - **CI / Bot & Review Quirks:**
+  - Always read `.github/REJECTED_PULL_REQUESTS.md` and link a reproduction issue (`fixes #<id>`).
+  - Reno release notes (`releasenotes/notes/<slug>-<16hex>.yaml`) must use ONLY the `fixes:` section (delete unused sections) and RST double-backticks.
   - Always skip issues labeled `handled internally`.
   - Respect the 1-open-PR cap for new external contributors so maintainers do not close queued submissions.
 
@@ -243,12 +245,13 @@ Verified coding standards, CI gates, legal gates, and maintainer quirks for repo
 ---
 
 ## `confident-ai/deepeval`
-*Verified from GitHub external-fork audit (92% external forks, ~7.5d median) and repository structure.*
+*Verified from `CONTRIBUTING.md`, `pyproject.toml`, `.github/workflows/` (`black.yml`, `pr-title-check.yml`, `test_core.yml`), and external-fork audit (92% external forks, ~7.5d median).*
 
 - **External Merge Health:** Heavily external-contributor-driven (92% of recently merged PRs from external forks, ~7.5d median turnaround); **Direct-PR** workflow for focused bug fixes.
-- **Legal Gate:** Standard Apache-2.0 contribution terms.
-- **Commit & PR Title Rules:** Clear imperative summary referencing the linked issue (`Fixes #<id>`) when applicable.
+- **Legal Gate:** Standard Apache-2.0 contribution terms (no CLA/DCO bot gate).
+- **Commit & PR Title Rules:** Conventional Commits strictly enforced by `pr-title-check.yml` (`feat|fix|docs|refactor|chore|test|perf|ci|build`, e.g., `fix(metrics): ...`).
 - **Code & Typing Rules:**
-  - Pure Python LLM evaluation framework; keep tests deterministic and offline using mocked LLM calls or unit fixtures rather than live OpenAI/Anthropic keys.
+  - Formatting enforced by `black==25.12.0` (`black --check --verbose .` in `black.yml`).
+  - Keep unit tests deterministic and offline under `tests/test_core/` with `DEEPEVAL_TELEMETRY_OPT_OUT=1` (and dummy `OPENAI_API_KEY=x` if a metric initializes a default model client).
 - **CI / Bot & Review Quirks:**
-  - Read `CONTRIBUTING.md` and `.github/workflows/` before submitting to match exact Poetry/pytest/formatter commands in CI.
+  - Very busy PR queue (60+ open PRs at a time); run thorough `gh pr list --state all` de-duplication before investing in any bug fix.
