@@ -34,7 +34,10 @@ Before touching any new code, inspect what happened since the last run so the sk
    - Append concrete lessons to `lessons-log.md` (and promote recurring rules into `../oss-pr-contributor/SKILL.md` when warranted).
    - If a PR merged, generate its 2-line CV bullet and 30-second interview pitch using `../oss-pr-contributor/references/pr-checklist-and-templates.md`.
 4. If an open PR has actionable maintainer or bot review feedback (and is NOT frozen under the Post-CI-Approval Freeze Rule), resolve and reply to that feedback before starting a new PR.
-5. Commit and push any retrospective updates to `/Users/hirthickraj/Projects/agent-skills` so the next step starts with upgraded memory.
+5. **Proactive PR Follow-Up & Surfacing Gate:** Compare each open PR's age against its repository's verified `p50` external-fork merge window in `repo-playbooks.md`. If an open PR is at or past its repo's `p50` bump window with green checks and zero maintainer review:
+   - Post at most one polite GitHub review bump (if no bump has been posted yet).
+   - Output a copy-ready 2-line PR summary plus the exact Discord/Slack channel invite link from `repo-playbooks.md` so the user can surface it directly in the repo's community channel.
+6. Commit and push any retrospective updates to `/Users/hirthickraj/Projects/agent-skills` so the next step starts with upgraded memory.
 
 ---
 

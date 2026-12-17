@@ -57,6 +57,10 @@ Verified coding standards, CI gates, legal gates, and maintainer quirks for repo
 - **CI / Bot & Review Quirks:**
   - Automated checks include `DCO`/`license/cla`, `Cost map guard`, `zizmor`, `Veria AI - PR Review`, `cursor[bot]` (Bugbot), and `greptile-apps[bot]`.
   - Maintain `0` open findings across Bugbot/Greptile/Veria before asking a maintainer (`kenneth-berri`, etc.) to approve and merge.
+- **Surfacing Channels & Bump Window (`p50=0.7d` when surfaced, `p75=6.0d`):**
+  - Because LiteLLM has 5,000+ open PRs, external PRs rarely get noticed without surfacing once checks/Veria are green.
+  - Official Discord: `https://discord.gg/wuPM9dRgDw` | Official Slack: `https://join.slack.com/t/litellmossslack/shared_invite/zt-3o7nkuyfr-p_kbNJj8taRfXGgQI1~YyA`
+  - **Proactive push trigger:** Once `license/cla` and `Veria AI` are green (day 1+), share one concise link in LiteLLM Discord/Slack PR-review channel.
 
 ---
 
@@ -79,6 +83,9 @@ Verified coding standards, CI gates, legal gates, and maintainer quirks for repo
   - `AI PR Triage` applies `ai:ci-safe` and leaves an advisory first review (caught `O(n)` lookup -> fixed to `O(1)` in `ef3df69`). Fix algorithmic/correctness notes quickly, and resolve threads clearly.
   - **Double-Review Trigger:** Modifying reference ground-truth test files (`DOCLING_GEN_TEST_DATA=1 uv run pytest`) requires a **double maintainer review**. Avoid touching ground-truth fixtures when scoped unit tests suffice.
   - **Codecov Quirk:** `codecov[bot]` posts a comment showing a red cross whenever patch coverage is under 100% (e.g., `87.32%`), even though Docling's required `codecov/patch` status check (`target 80.00%`) actually **passed**. Once `Run CI` is approved and green, **do not push extra commits** for cosmetic coverage points or commit trailers (pushing resets CI approval).
+- **Surfacing Channels & Bump Window (`p50=7.2d`, `p75=48.5d`):**
+  - Official Discord: `https://docling.ai/discord` | GitHub Discussions: `https://github.com/docling-project/docling/discussions`
+  - **Proactive push trigger:** At **day 5–7** with 100% green CI and no human review, post one polite GitHub review bump and share a 2-line note in Docling's Discord contributors/PR channel so it does not drift into the 48-day tail.
 
 ---
 
@@ -107,6 +114,9 @@ Verified coding standards, CI gates, legal gates, and maintainer quirks for repo
 - **CI / Bot & Review Quirks:**
   - Because the changelog fragment filename requires the GitHub PR number (`changelog/<PR>.fixed.md`), open the PR, add `<PR>.fixed.md` in an immediate follow-up commit before maintainer review starts, and confirm `scripts/check-changelog-fragments.py` passes.
   - `coderabbitai` runs automatically on PRs and posts Merge Risk, Severity, and Security Architecture Review findings. Auto incremental reviews are disabled on Pipecat, so after pushing a follow-up fix comment `@coderabbitai review` if you want a fresh re-review (only before maintainer CI approval).
+- **Surfacing Channels & Bump Window (`p50=1.5d–4.5d`, `p75=21.8d`):**
+  - Official Discord: `https://discord.gg/pipecat`
+  - **Proactive push trigger:** At **day 3–4** with green CodeRabbit + changelog fragment and no maintainer review, post a polite GitHub bump and share a 2-line link in Pipecat's Discord.
 
 ---
 
@@ -130,6 +140,9 @@ Verified coding standards, CI gates, legal gates, and maintainer quirks for repo
   - `pytest <targeted-test-file> -v`
 - **CI / Bot & Review Quirks:**
   - Keep core framework patches independent of live third-party API keys by testing with deterministic mock streams or offline unit harnesses.
+- **Surfacing Channels & Bump Window (`p50=8.5d`):**
+  - Official Slack: `https://livekit.io/join-slack` (`#agents` channel)
+  - **Proactive push trigger:** At **day 7–8** with green CI and signed CLA, share a concise link in `#agents` on LiveKit Slack.
 
 ---
 
@@ -157,6 +170,9 @@ Verified coding standards, CI gates, legal gates, and maintainer quirks for repo
   - Reno release notes (`releasenotes/notes/<slug>-<16hex>.yaml`) must use ONLY the `fixes:` section (delete unused sections) and RST double-backticks.
   - Always skip issues labeled `handled internally`.
   - Respect the 1-open-PR cap for new external contributors so maintainers do not close queued submissions.
+- **Surfacing Channels & Bump Window (`p50=5.2d`, `p75=7.5d`, `max=8.3d`):**
+  - Official Discord: `https://discord.com/invite/xYvH6drSmA` | GitHub Discussions: `https://github.com/deepset-ai/haystack/discussions`
+  - **Proactive push trigger:** Haystack maintainers reliably review within 5–8 days once CLA is signed. Only bump on GitHub / Discord if untouched after **day 6–7**.
 
 ---
 
