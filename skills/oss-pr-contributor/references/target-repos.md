@@ -8,7 +8,7 @@ Curated 8-repository roster for the Daily AI Engineering OSS Loop, balanced acro
 
 | # | Repository | AI Pillar | Contribution Gate | True External Fork % & Median | Current Status |
 |---|---|---|---|---|---|
-| 1 | `BerriAI/litellm` | LLM Gateway & Routing | Direct-PR (CLA) | Merged via channel surfacing (~3d) | Merged PR #58123 |
+| 1 | `BerriAI/litellm` | LLM Gateway & Routing | Direct-PR (CLA) | Merged via channel surfacing (~3d) | Merged PR #58123; Draft PR #59476 |
 | 2 | `docling-project/docling` | Document AI & RAG Prep | Direct-PR (DCO `-s`) | 77% external forks, ~7.0d | Open PR #5909 (28/28 CI green) |
 | 3 | `pipecat-ai/pipecat` | Voice & Multimodal AI Agents | Direct-PR (changelog fragment) | 30% external forks, ~4.5d | Open PR #7453 (`ad9f9ab`, CodeRabbit clean) |
 | 4 | `livekit/agents` | Realtime AI Agents | Direct-PR (CLA) | 37% external forks, ~8.5d | Queued |
@@ -48,6 +48,7 @@ Update this table after every branch preparation, PR submission, CI milestone, r
 | Repo | PR / Branch | Gate / Legal | Status | Notes |
 |---|---|---|---|---|
 | `BerriAI/litellm` | PR #58123 | CLA signed | Merged | `fix(mcp): reject missing OAuth state cookie before decrypting handle` |
+| `BerriAI/litellm` | PR #59476 | CLA signed | Draft (awaiting CI pytest) | `fix(proxy): extract snake_case function_declarations for generateContent tool allowlist` (static checks + offline repro green; mark Ready once CI pytest passes) |
 | `docling-project/docling` | PR #5909 | DCO `-s` verified | Open (28/28 CI green) | `fix(ods): keep cell comments out of cell text and emit them in NOTES`; holding under Post-CI-Approval Freeze Rule |
 | `pipecat-ai/pipecat` | PR #7453 | `changelog/7453.fixed.md` added | Open (`ad9f9ab`) | `flows: reject duplicate function names in FlowManager._set_node` (256 flows tests green; addressed CodeRabbit pre-actions ordering finding) |
 | `deepset-ai/haystack` | PR #14318 | CLA (`cla-assistant.io/deepset-ai/haystack`) + Reno note | Open | `fix: remove dangling carriage return in DocumentCleaner remove_empty_lines for CRLF text` (`fixes #14317`; 42 tests, ruff, mypy clean) |
