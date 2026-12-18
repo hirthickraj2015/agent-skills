@@ -49,6 +49,6 @@ Update this table after every branch preparation, PR submission, CI milestone, r
 |---|---|---|---|---|
 | `BerriAI/litellm` | PR #58123 | CLA signed | Merged | `fix(mcp): reject missing OAuth state cookie before decrypting handle` |
 | `BerriAI/litellm` | PR #59476 | CLA signed | Open (Ready, CLA + Veria AI passed) | `fix(proxy): extract snake_case function_declarations for generateContent tool allowlist` (`Fixes #59558`; awaiting maintainer CI approval & review) |
-| `docling-project/docling` | PR #5909 | DCO `-s` verified | Open (28/28 CI green) | `fix(ods): keep cell comments out of cell text and emit them in NOTES`; holding under Post-CI-Approval Freeze Rule |
+| `docling-project/docling` | PR #5909 | DCO `-s` verified | Open (28/28 CI green; bumped 2026-12-18) | `fix(ods): keep cell comments out of cell text and emit them in NOTES`; holding under Post-CI-Approval Freeze Rule |
 | `pipecat-ai/pipecat` | PR #7453 | `changelog/7453.fixed.md` added | Open (`ad9f9ab`) | `flows: reject duplicate function names in FlowManager._set_node` (256 flows tests green; addressed CodeRabbit pre-actions ordering finding) |
-| `deepset-ai/haystack` | PR #14318 | CLA (`cla-assistant.io/deepset-ai/haystack`) + Reno note | Open | `fix: remove dangling carriage return in DocumentCleaner remove_empty_lines for CRLF text` (`fixes #14317`; 42 tests, ruff, mypy clean) |
+| `deepset-ai/haystack` | PR #14318 | CLA signed + Reno note | Open (2 positive community reviews; `davidsbatista` assigned on `#14317`) | `fix: remove dangling carriage return in DocumentCleaner remove_empty_lines for CRLF text` (`fixes #14317`; replied to reviewers 2026-12-18) |
