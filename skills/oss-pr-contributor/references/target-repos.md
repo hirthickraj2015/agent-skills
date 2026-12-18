@@ -11,7 +11,7 @@ Curated 8-repository roster for the Daily AI Engineering OSS Loop, balanced acro
 | 1 | `BerriAI/litellm` | LLM Gateway & Routing | Direct-PR (CLA) | Merged via channel surfacing (~3d) | Merged PR #58123; Open PR #59476 (CLA + Veria AI passed) |
 | 2 | `docling-project/docling` | Document AI & RAG Prep | Direct-PR (DCO `-s`) | 77% external forks, ~7.0d | Open PR #5909 (28/28 CI green) |
 | 3 | `pipecat-ai/pipecat` | Voice & Multimodal AI Agents | Direct-PR (changelog fragment) | 30% external forks, ~4.5d | Open PR #7453 (`ad9f9ab`, CodeRabbit clean) |
-| 4 | `livekit/agents` | Realtime AI Agents | Direct-PR (CLA) | 37% external forks, ~8.5d | Queued |
+| 4 | `livekit/agents` | Realtime AI Agents | Direct-PR (CLA; log issue first, 41% faster merge) | 37% external forks, 2.92d issue-linked vs 4.98d standalone | Open PR #9306 (`Fixes #9305`; CLA pending) |
 | 5 | `deepset-ai/haystack` | RAG & AI Pipelines | Direct-PR (CLA + release note; max 1 open PR until first merge) | 26% external forks, ~2.9d | Open PR #14318 (fixes #14317) |
 | 6 | `UKGovernmentBEIS/inspect_ai` | AI Safety & Evaluation (UK AISI) | Issue-First (`accepted` issues / proactive bug reports) | 81% external forks, ~3.9d | Queued |
 | 7 | `confident-ai/deepeval` | LLM Evaluation Framework | Direct-PR | 92% external forks, ~7.5d | Queued |
@@ -52,3 +52,4 @@ Update this table after every branch preparation, PR submission, CI milestone, r
 | `docling-project/docling` | PR #5909 | DCO `-s` verified | Open (28/28 CI green; bumped 2026-12-18) | `fix(ods): keep cell comments out of cell text and emit them in NOTES`; holding under Post-CI-Approval Freeze Rule |
 | `pipecat-ai/pipecat` | PR #7453 | `changelog/7453.fixed.md` added | Open (`ad9f9ab`) | `flows: reject duplicate function names in FlowManager._set_node` (256 flows tests green; addressed CodeRabbit pre-actions ordering finding) |
 | `deepset-ai/haystack` | PR #14318 | CLA signed + Reno note | Open (2 positive community reviews; `davidsbatista` assigned on `#14317`) | `fix: remove dangling carriage return in DocumentCleaner remove_empty_lines for CRLF text` (`fixes #14317`; replied to reviewers 2026-12-18) |
+| `livekit/agents` | PR #9306 | CLA pending | Open (`324521d`, `Fixes #9305`) | `fix(openai): let per-call extra_kwargs override LLM options in chat()` (67/67 unit tests green; ruff + check_exception_logging clean) |

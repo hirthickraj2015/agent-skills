@@ -39,7 +39,10 @@ Repeatable, compounding playbook for shipping high-signal, zero-slop open-source
   1. Audit core production modules for genuine correctness bugs, state-corruption paths, parser/serializer edge cases, or concurrency leaks.
   2. Reproduce the defect deterministically offline with a minimal standard-library or unit-test script.
   3. Run strict de-duplication across both issues and pull requests (`gh issue list --repo <owner>/<repo> --state all --search "<keywords>"` and `gh pr list --repo <owner>/<repo> --state all --search "<keywords>"`).
-  4. Route by repository gate: on **Issue-First** repositories (`UKGovernmentBEIS/inspect_ai` and `huggingface/smolagents`), file a crisp senior-level bug report using Section 2b of [pr-checklist-and-templates.md](./references/pr-checklist-and-templates.md), record it in [target-repos.md](./references/target-repos.md), and wait for assignment or `accepted`/`ready` labeling; on **Direct-PR** repositories, proceed straight to Phases 2 through 5.
+  4. Route by repository gate and merge-speed data:
+     - On **Issue-First** repositories (`UKGovernmentBEIS/inspect_ai` and `huggingface/smolagents`), file a crisp senior-level bug report using Section 2b of [pr-checklist-and-templates.md](./references/pr-checklist-and-templates.md), record it in [target-repos.md](./references/target-repos.md), and wait for assignment or `accepted`/`ready` labeling.
+     - On **Direct-PR** repositories where empirical data shows issue-linked PRs merge faster (e.g., `BerriAI/litellm` ~3x faster, `livekit/agents` 41% faster, `deepset-ai/haystack` required), build and verify the fix first, then file a crisp reproduction issue immediately before opening the PR with `Fixes #<id>` (never file a retroactive issue after a PR is already open and clean).
+     - On remaining **Direct-PR** repositories, proceed straight to Phases 2 through 5.
 - **Track B (Unclaimed Community Issues):**
   1. Verify 0 linked PRs in the Development sidebar.
   2. Search `is:pr is:open <num>` (and `gh pr list --state open --search "<num>"`) to confirm 0 unlinked open PRs reference the issue.

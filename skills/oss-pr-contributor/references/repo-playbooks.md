@@ -122,28 +122,30 @@ Verified coding standards, CI gates, legal gates, and maintainer quirks for repo
 ---
 
 ## `livekit/agents`
-*Verified from `CONTRIBUTING.md`, `Makefile`, and `.github/workflows`.*
+*Verified from `CONTRIBUTING.md`, `AGENTS.md`, `REVIEW.md`, `Makefile`, `.github/workflows/{ci,tests}.yml`, and PR `#9306` (`Fixes #9305`).*
 
-- **External Merge Health:** Active external-contributor pipeline (~3.5d typical turnaround); **Direct-PR** bug fixes are welcome without an assignment gate.
-- **Legal Gate:** **CLA** via CLA Assistant on pull request creation.
-- **Commit & PR Title Rules:** Concise imperative or Conventional Commit summary; **do not hand-edit changelogs** or package versions in bug-fix PRs (release automation manages them).
+- **External Merge Health:** 37% true external forks (`head.repo.fork == True`). Empirical audit (2026-12-18) shows issue-linked external PRs merge **41% faster at median**: `p50=2.92d` (n=77) vs `4.98d` (n=51) for standalone PRs. Always file a crisp reproduction issue first and link `Fixes #<id>` in the PR.
+- **Legal Gate:** **CLA** via CLA Assistant on pull request creation (one-time per account).
+- **Commit & PR Title Rules:** Conventional Commits (`fix(<area>): <lowercase imperative>`); **never edit `CHANGELOG.md`, `version.py`, or plugin version floors** (release automation manages them).
 - **Local Governance Files:**
-  - `CONTRIBUTING.md`
-  - `Makefile`
-  - `pyproject.toml` and workspace plugin `pyproject.toml` files
+  - `CONTRIBUTING.md`, `AGENTS.md`, `REVIEW.md`
+  - `Makefile`, `pyproject.toml`, and plugin `pyproject.toml` files under `livekit-plugins/`
+  - `scripts/check_exception_logging.py` and `scripts/check_types.py`
 - **Code & Typing Rules:**
-  - Ruff linting and formatting across workspace packages.
-  - `pdoc3`-compatible docstrings required on any new or updated public APIs, classes, and exported symbols.
-  - Maintain strict typing compatibility across `livekit-agents` core and plugin subpackages.
+  - Ruff (line length 100, target `py310`, rules `E, W, F, I, B, C4, UP, RUF006, RUF018`; `E501` ignored).
+  - `scripts/check_exception_logging.py`: never interpolate exception text into log messages or non-`ATTR_LK_ERROR` extras; pass `exc_info=e`.
+  - `REVIEW.md` log rules: constant message, values in `extra`, lowercase, no trailing period, do not log above `debug` in per-frame paths.
+  - Every test module must declare `pytestmark = pytest.mark.unit` (or appropriate category); no network calls; keep each unit test well under 0.2s (mark timing-driven async tests `pytest.mark.virtual_time`). Add tests to the existing test module and name them after behavior, not the issue number.
+  - `pdoc3`-compatible docstrings on new or updated public APIs.
 - **Required Local Verification Commands:**
-  - `ruff check --fix <changed-files>` and `ruff format <changed-files>` (or `make fix`)
-  - `make check`
-  - `pytest <targeted-test-file> -v`
+  - `ruff check <changed-files>` and `ruff format --check <changed-files>`
+  - `python scripts/check_exception_logging.py`
+  - `pytest <targeted-test-file> --unit -q` (pass `PYTHONPATH=livekit-plugins/<plugin>` if running from a lightweight `.venv`)
 - **CI / Bot & Review Quirks:**
-  - Keep core framework patches independent of live third-party API keys by testing with deterministic mock streams or offline unit harnesses.
-- **Surfacing Channels & Bump Window (`p50=8.5d`):**
+  - Keep core and plugin tests deterministic and offline (`api_key="sk-test"` / mock streams), and always `await stream.aclose()` / `await llm.aclose()` so no tasks or sessions leak.
+- **Surfacing Channels & Bump Window (`p50=2.92d` issue-linked vs `4.98d` standalone):**
   - Official Slack: `https://livekit.io/join-slack` (`#agents` channel)
-  - **Proactive push trigger:** At **day 7–8** with green CI and signed CLA, share a concise link in `#agents` on LiveKit Slack.
+  - **Proactive push trigger:** At **day 5-6** with green CI and signed CLA, share a concise link in `#agents` on LiveKit Slack.
 
 ---
 
