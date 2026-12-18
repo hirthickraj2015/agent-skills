@@ -259,18 +259,31 @@ Verified coding standards, CI gates, legal gates, and maintainer quirks for repo
   - Ruff lint/format and mypy/pyright static typing per `pyproject.toml`.
   - Offline, deterministic pytest unit tests (mock HTTP or closed local ports rather than live provider keys).
 - **CI / Bot & Review Quirks:**
-  - Prefer issues labeled `accepted` and `bug` (or file a crisp proactive bug report with an offline repro and wait for maintainer acceptance/triage). Always read the full issue body and all comments for existing claims or open PRs.
+  - `AGENTS.md` enforces a `qualified.yml` allowlist (strictly Issue-First for external contributors) and **explicitly forbids agent code audits to file bugs** (findings get auto-deferred). Only claim newly `accepted` issues (0 PRs, 0 claims) or file bugs hit in real usage.
 
 ---
 
 ## `confident-ai/deepeval`
 *Verified from `CONTRIBUTING.md`, `pyproject.toml`, `.github/workflows/` (`black.yml`, `pr-title-check.yml`, `test_core.yml`), and external-fork audit (92% external forks, ~7.5d median).*
 
-- **External Merge Health:** Heavily external-contributor-driven (92% of recently merged PRs from external forks, ~7.5d median turnaround); **Direct-PR** workflow for focused bug fixes.
+- **External Merge Health:** Heavily external-contributor-driven (92% true external forks); empirical audit (2026-12-18) shows standalone external PRs merge at **`p50=0.31d` (~7.5h, n=32)** vs `2.70d` (n=9) for issue-linked PRs. Go straight to a crisp **Direct-PR** (no extra issue needed).
 - **Legal Gate:** Standard Apache-2.0 contribution terms (no CLA/DCO bot gate).
 - **Commit & PR Title Rules:** Conventional Commits strictly enforced by `pr-title-check.yml` (`feat|fix|docs|refactor|chore|test|perf|ci|build`, e.g., `fix(metrics): ...`).
 - **Code & Typing Rules:**
   - Formatting enforced by `black==25.12.0` (`black --check --verbose .` in `black.yml`).
-  - Keep unit tests deterministic and offline under `tests/test_core/` with `DEEPEVAL_TELEMETRY_OPT_OUT=1` (and dummy `OPENAI_API_KEY=x` if a metric initializes a default model client).
+  - Keep unit tests deterministic and offline under `tests/test_core/` or `tests/test_metrics/` with `DEEPEVAL_TELEMETRY_OPT_OUT=1` (and dummy `OPENAI_API_KEY=x` if a metric initializes a default model client).
 - **CI / Bot & Review Quirks:**
   - Very busy PR queue (60+ open PRs at a time); run thorough `gh pr list --state all` de-duplication before investing in any bug fix.
+
+---
+
+## `lancedb/lancedb`
+*Verified from `CONTRIBUTING.md`, `AGENTS.md`, `REVIEW.md`, `.github/workflows/{dev,python}.yml`, and PR `#6234` (`Fixes #6233`).*
+
+- **External Merge Health:** 90% true external forks (26/29 merged PRs); very fast review velocity (`p50=0.027d` issue-linked vs `0.036d` standalone). Filing a short crisp issue first and linking `Fixes #<id>` is both polite per `CONTRIBUTING.md` and slightly faster.
+- **Legal Gate:** Standard Apache-2.0 contribution terms (no CLA/DCO bot gate).
+- **Commit & PR Title Rules:** Conventional Commits strictly enforced by `.github/workflows/dev.yml` for semantic-release (e.g., `fix(python): ...`); PR title + body become the squash merge commit message. Never use "local"/"remote" table wording in user-facing text (use "Embedded"/"Enterprise" per `AGENTS.md`).
+- **Code & Typing Rules:**
+  - CI pins `ruff==0.9.9` (`ruff format --check .` and `ruff check .` with rules `F, E, W, G, PERF`).
+  - Every bug fix requires unit tests ("We do not merge code without tests"), plus doctests (`pytest --doctest-modules python/lancedb`).
+  - Pure-Python fixes under `python/python/lancedb/` can be verified offline without compiling multi-GB Rust crates by overlaying the repo's `python/python/lancedb/` onto a scratch venv with the matching pre-release `lancedb` wheel's `_lancedb.abi3.so`.
