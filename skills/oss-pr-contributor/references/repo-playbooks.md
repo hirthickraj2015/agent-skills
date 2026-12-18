@@ -60,7 +60,7 @@ Verified coding standards, CI gates, legal gates, and maintainer quirks for repo
 - **Surfacing Channels & Bump Window (`p50=0.24d` issue-linked vs `0.71d` standalone; 88% of merged external PRs link an issue):**
   - Always link a crisp reproduction issue (`Fixes #<id>`) in `## Relevant issues`; issue-linked external PRs represent 88% of external merges and merge ~3x faster at the median.
   - Because LiteLLM has 5,000+ open PRs, external PRs rarely get noticed without surfacing once checks/Veria are green.
-  - Official Discord: `https://discord.gg/wuPM9dRgDw` | Official Slack: `https://join.slack.com/t/litellmossslack/shared_invite/zt-3o7nkuyfr-p_kbNJj8taRfXGgQI1~YyA`
+  - Official Discord: `https://discord.gg/wuPM9dRgDw` (post in **`#oss-contributions`** — channel topic: *"Channel to discuss open source issues, features, and contributing."*; pattern: concise 2-line PR URL + summary + CI/CLA status; maintainers/bots react `:eyes:`/`:ty:` and open a dedicated `PR #<num>` thread) | Official Slack: `https://join.slack.com/t/litellmossslack/shared_invite/zt-3o7nkuyfr-p_kbNJj8taRfXGgQI1~YyA`
   - **Proactive push trigger:** Once `license/cla` and `Veria AI` are green (day 1+), share one concise link in LiteLLM Discord/Slack PR-review channel.
 
 ---
@@ -85,8 +85,8 @@ Verified coding standards, CI gates, legal gates, and maintainer quirks for repo
   - **Double-Review Trigger:** Modifying reference ground-truth test files (`DOCLING_GEN_TEST_DATA=1 uv run pytest`) requires a **double maintainer review**. Avoid touching ground-truth fixtures when scoped unit tests suffice.
   - **Codecov Quirk:** `codecov[bot]` posts a comment showing a red cross whenever patch coverage is under 100% (e.g., `87.32%`), even though Docling's required `codecov/patch` status check (`target 80.00%`) actually **passed**. Once `Run CI` is approved and green, **do not push extra commits** for cosmetic coverage points or commit trailers (pushing resets CI approval).
 - **Surfacing Channels & Bump Window (`p50=7.2d`, `p75=48.5d`):**
-  - Official Discord: `https://docling.ai/discord` | GitHub Discussions: `https://github.com/docling-project/docling/discussions`
-  - **Proactive push trigger:** At **day 5–7** with 100% green CI and no human review, post one polite GitHub review bump and share a 2-line note in Docling's Discord contributors/PR channel so it does not drift into the 48-day tail.
+  - Official Slack: **LF AI Foundation Slack** (`https://docling.ai/community/#slack`, channel **`#docling-technical-discuss`**) | GitHub Discussions: `https://github.com/docling-project/docling/discussions`
+  - **Proactive push trigger:** At **day 5–7** with 100% green CI and no human review, post one polite GitHub review bump and share a 2-line note in LF AI Slack `#docling-technical-discuss` so it does not drift into the 48-day tail.
 
 ---
 
