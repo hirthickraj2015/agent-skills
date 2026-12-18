@@ -60,13 +60,23 @@ there less.
    `<workdir>/PLAN.md` and reports. Small requests can skip this: the lead writes a 10-line plan.
 2. **Lead → Executors.** One executor per independent task, each in its own files. Run in parallel.
    Put the full task in the first message: files, the acceptance criteria from `PLAN.md`, "stay in
-   scope", "report with hc send when done or stuck".
+   scope", "report with hc send when done or stuck" (using `PATCH_SUMMARY` format). For ≥2 parallel
+   executors or a fix loop, include `<workdir>/BOARD.md` (see below).
 3. **Lead → Auditor.** When executors report, spawn the auditor (read-only, time-boxed:
-   "write AUDIT.md within ~10 commands"). It checks the real output: runs tests, checks, screenshots.
+   "write AUDIT.md within ~10 commands"). It reads `PLAN.md` and `BOARD.md` (if present), and checks
+   the real output: runs tests, checks, screenshots.
 4. **Fix loop.** Send each fix to its owner executor (same tier). Re-audit only the changed parts.
    Stop when the auditor says PASS, or after 2 rounds; then report the remaining issues honestly.
    If AUDIT.md has ≥3 findings with scriptable acceptance criteria, hand the fix loop to super-ralph (see AGENTS.md › Loops).
 5. **Lead → User.** A short summary: what was built, what was verified, and what is still open.
+
+## Shared board (`BOARD.md`)
+Use `<workdir>/BOARD.md` when a task has **≥2 parallel executors** or enters a **fix loop** (skip for single-executor tasks). Keep it append-only and short (~20–30 lines max, no prose):
+- `FACT` (≤100 chars): confirmed repo/runtime constraint peers can treat as ground truth.
+- `FAIL` (≤100 chars): falsified hypothesis or dead end — **do not retry anything recorded as `FAIL`**.
+- `PATCH_SUMMARY` (≤300 chars): `files=<paths> | idea=<what changed> | evidence=<command/result>` — one line per completed task (also send this line in `hc send`; a newer summary for the same task supersedes the old one).
+
+Executors read `BOARD.md` before starting and append only non-obvious `FACT`/`FAIL` lines plus their final `PATCH_SUMMARY`. The auditor reads it alongside `PLAN.md` to avoid re-discovering known dead ends.
 
 ## How to spawn
 - **Inside Herdr** (`$HC_TERMINAL_ID` set): `hc run --bg --name <role> <template> "<task>"`.
@@ -80,8 +90,8 @@ there less.
 - Executors inherit the space's scope target (`space-scope show`). They stay inside it, and out-of-scope needs go to the parent, who asks the user.
 
 ## Rules that save limits
-- Instructor and auditor outputs are files (`PLAN.md`, `AUDIT.md`), not chat. Executors report
-  in one line plus file paths.
+- Instructor, board and auditor outputs are files (`PLAN.md`, `BOARD.md`, `AUDIT.md`), not chat.
+  Executors report in one `PATCH_SUMMARY` line (`files= | idea= | evidence=`).
 - Never let a strong model do executor work "because it's quicker".
 - Give executors exact file paths and acceptance criteria, so a small model doesn't explore.
 - Time-box auditors.
