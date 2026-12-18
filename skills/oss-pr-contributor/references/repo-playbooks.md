@@ -85,7 +85,7 @@ Verified coding standards, CI gates, legal gates, and maintainer quirks for repo
   - **Double-Review Trigger:** Modifying reference ground-truth test files (`DOCLING_GEN_TEST_DATA=1 uv run pytest`) requires a **double maintainer review**. Avoid touching ground-truth fixtures when scoped unit tests suffice.
   - **Codecov Quirk:** `codecov[bot]` posts a comment showing a red cross whenever patch coverage is under 100% (e.g., `87.32%`), even though Docling's required `codecov/patch` status check (`target 80.00%`) actually **passed**. Once `Run CI` is approved and green, **do not push extra commits** for cosmetic coverage points or commit trailers (pushing resets CI approval).
 - **Surfacing Channels & Bump Window (`p50=7.2d`, `p75=48.5d`):**
-  - Official Slack: **LF AI Foundation Slack** (`https://docling.ai/community/#slack`, channel **`#docling-technical-discuss`**) | GitHub Discussions: `https://github.com/docling-project/docling/discussions`
+  - Official Slack: **LF AI Foundation Slack** (`https://join.slack.com/t/lfaifoundation/shared_invite/zt-24yjiz9v7-IxkHxos4TBYf8WN_9E2R~g`, channel **`#docling-technical-discuss`** — note: the link on `docling.ai/community/#slack` is a dead CommunityInviter redirect; only two Docling channels exist: `#docling-technical-discuss` for PR reviews/dev and `#docling-announce`; pattern: short plain-prose PR link asking maintainers to review, no bot/template rules) | GitHub Discussions: `https://github.com/docling-project/docling/discussions`
   - **Proactive push trigger:** At **day 5–7** with 100% green CI and no human review, post one polite GitHub review bump and share a 2-line note in LF AI Slack `#docling-technical-discuss` so it does not drift into the 48-day tail.
 
 ---
