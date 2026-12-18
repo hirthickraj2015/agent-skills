@@ -36,8 +36,7 @@ Before touching any new code, inspect what happened since the last run so the sk
 4. If an open PR has actionable maintainer or bot review feedback (and is NOT frozen under the Post-CI-Approval Freeze Rule), resolve and reply to that feedback before starting a new PR.
 5. **Proactive PR Follow-Up & Surfacing Gate:** Compare each open PR's age against its repository's verified `p50` external-fork merge window in `repo-playbooks.md`. If an open PR is at or past its repo's `p50` bump window with green checks and zero maintainer review:
    - Post at most one polite GitHub review bump via `gh pr comment` (only if no bump has been posted yet; record the bump date in `target-repos.md`).
-   - For **Slack-based repos** (`BerriAI/litellm`, `livekit/agents`): if Composio `slack` is linked (`composio link slack`), inspect recent messages in the repo's PR-review channel to match its exact format, then post a concise link (or preview with `--dry-run` first).
-   - For **Discord-based repos** (`docling-project/docling`, `pipecat-ai/pipecat`, `deepset-ai/haystack`, `BerriAI/litellm`): Discord's OAuth2 user API (Composio `discord`) only supports listing guilds/identity and cannot read or send messages in external server channels. Output the exact Discord invite/channel link from `repo-playbooks.md` plus a copy-ready 2-line message matching that server's norms so the user can paste it in 10 seconds.
+   - For **Discord / Slack-based repos**: when `/browser` is available (allowed in `spawn-guard`), use the `browser` subagent to check channel etiquette and post concise 2-line PR review requests in the verified channel (`#oss-contributions` on LiteLLM Discord, `#docling-technical-discuss` on LF AI Slack, etc.); otherwise output the exact channel link and copy-ready 2-line message.
 6. Commit and push any retrospective updates to `/Users/hirthickraj/Projects/agent-skills` so the next step starts with upgraded memory.
 
 ---
@@ -51,9 +50,9 @@ Inspect every row in `target-repos.md` (`Pending Proactive Issues Tracker`) via 
 
 ## Step 3: Select Next Repo and Acquire Target (Dual-Track)
 
-1. **Repo selection:**
+1. **Repo selection (2 PRs/day target):**
    - If the user passed a repo or issue URL as an argument to `/run-pr`, use it.
-   - Otherwise, select the next repository from the 8-repo AI Engineering roster in `target-repos.md` to keep a balanced cadence across AI pillars (~1 merge/day target), respecting per-repo open-PR caps (such as `deepset-ai/haystack`'s 1-open-PR limit until first merge).
+   - Otherwise, target **2 genuinely high-signal PRs per `/run-pr` run** (plus proactive bug reports on Issue-First repos when no unclaimed approved issue is ready) across different repositories from the 8-repo AI Engineering roster in `target-repos.md`, respecting per-repo open-PR caps (such as `deepset-ai/haystack`'s 1-open-PR limit until first merge). Always use the fastest-merge workflow for each repo (file a crisp reproduction issue first and link `Fixes #<id>` whenever empirical data shows issue-linked PRs merge faster).
 2. **Acquire a strictly unclaimed, zero-duplicate target:**
    - **Track A (Proactive Bug Discovery):** Audit high-value core modules in the selected repo, reproduce a real correctness bug offline, and prove zero duplicates via `gh issue list -R <repo> --state all --search "<keywords>"` and `gh pr list -R <repo> --state all --search "<keywords>"`.
      - On **Issue-First** repos (`UKGovernmentBEIS/inspect_ai`, `huggingface/smolagents`), file a senior-level bug report using the template in `pr-checklist-and-templates.md`, log it in `target-repos.md`, and optionally pair it with a Direct-PR repo in the same run.
