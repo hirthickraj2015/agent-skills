@@ -57,7 +57,8 @@ Verified coding standards, CI gates, legal gates, and maintainer quirks for repo
 - **CI / Bot & Review Quirks:**
   - Automated checks include `DCO`/`license/cla`, `Cost map guard`, `zizmor`, `Veria AI - PR Review`, `cursor[bot]` (Bugbot), and `greptile-apps[bot]`.
   - Maintain `0` open findings across Bugbot/Greptile/Veria before asking a maintainer (`kenneth-berri`, etc.) to approve and merge.
-- **Surfacing Channels & Bump Window (`p50=0.7d` when surfaced, `p75=6.0d`):**
+- **Surfacing Channels & Bump Window (`p50=0.24d` issue-linked vs `0.71d` standalone; 88% of merged external PRs link an issue):**
+  - Always link a crisp reproduction issue (`Fixes #<id>`) in `## Relevant issues`; issue-linked external PRs represent 88% of external merges and merge ~3x faster at the median.
   - Because LiteLLM has 5,000+ open PRs, external PRs rarely get noticed without surfacing once checks/Veria are green.
   - Official Discord: `https://discord.gg/wuPM9dRgDw` | Official Slack: `https://join.slack.com/t/litellmossslack/shared_invite/zt-3o7nkuyfr-p_kbNJj8taRfXGgQI1~YyA`
   - **Proactive push trigger:** Once `license/cla` and `Veria AI` are green (day 1+), share one concise link in LiteLLM Discord/Slack PR-review channel.
